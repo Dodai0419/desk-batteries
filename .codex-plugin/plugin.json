@@ -1,0 +1,27 @@
+{
+  "name": "desk-batteries",
+  "version": "0.1.0",
+  "description": "See the battery of every wireless mouse, keyboard, headset and earbud on your PC, on an old phone on your desk.",
+  "author": {
+    "name": "Dodai0419"
+  },
+  "repository": "https://github.com/Dodai0419/desk-batteries",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "bluetooth",
+    "battery",
+    "windows",
+    "desk-panel"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Desk Batteries",
+    "shortDescription": "See the battery of every wireless mouse, keyboard, headset and earbud on your PC, on an old phone on your desk.",
+    "category": "Coding",
+    "defaultPrompt": [
+      "How much battery do my earbuds and mouse have left?"
+    ]
+  }
+}

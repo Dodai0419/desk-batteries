@@ -1,0 +1,13 @@
+{
+  "name": "desk-batteries",
+  "owner": {
+    "name": "Dodai0419"
+  },
+  "plugins": [
+    {
+      "name": "desk-batteries",
+      "source": "./",
+      "description": "See the battery of every wireless mouse, keyboard, headset and earbud on your PC, on an old phone on your desk."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<title>desk-batteries</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0f14; color: #e8eef4; font-family: system-ui, sans-serif; }
+  main { display: grid; gap: 12px; padding: 14px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .tile { background: #151c24; border-radius: 16px; padding: 14px; position: relative; overflow: hidden; }
+  .fill { position: absolute; inset: auto 0 0 0; opacity: .18; }
+  .pct { font-size: 44px; font-weight: 700; line-height: 1; position: relative; }
+  .name { margin-top: 8px; font-size: 15px; position: relative; }
+  .kind { font-size: 12px; color: #8a99a8; text-transform: uppercase; letter-spacing: .08em; position: relative; }
+  .low .pct { color: #ff6b6b; }
+  footer { color: #6b7a89; font-size: 12px; padding: 0 16px 16px; }
+  #empty { padding: 24px; color: #8a99a8; }
+</style>
+</head>
+<body>
+<main id="grid"></main>
+<div id="empty" hidden>No wireless device with a battery level yet.</div>
+<footer id="foot">Loading...</footer>
+<script>
+const WARN = __WARN__;
+const color = l => l <= WARN ? "#ff6b6b" : l <= 50 ? "#f7c948" : "#3ddc84";
+async function refresh() {
+  try {
+    const r = await (await fetch("/api/batteries", { cache: "no-store" })).json();
+    const grid = document.getElementById("grid");
+    grid.replaceChildren(...r.devices.map(d => {
+      const t = document.createElement("div");
+      t.className = "tile" + (d.level <= WARN ? " low" : "");
+      t.innerHTML = `<div class="fill" style="height:${d.level}%;background:${color(d.level)}"></div>
+        <div class="pct">${d.level}%</div><div class="name"></div><div class="kind"></div>`;
+      t.querySelector(".name").textContent = d.name;
+      t.querySelector(".kind").textContent = d.kind;
+      return t;
+    }));
+    document.getElementById("empty").hidden = r.devices.length > 0;
+    const low = r.devices.filter(d => d.level <= WARN).length;
+    document.title = (low ? `(${low} low) ` : "") + "desk-batteries";
+    document.getElementById("foot").textContent = `Read at ${r.read_at} · refreshes every ${r.ttl} s`;
+    setTimeout(refresh, r.ttl * 1000);
+  } catch (e) {
+    document.getElementById("foot").textContent = "PC not reachable, retrying...";
+    setTimeout(refresh, 10000);
+  }
+}
+refresh();
+</script>
+</body>
+</html>

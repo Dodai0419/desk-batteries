@@ -1,0 +1,13 @@
+{
+  "name": "desk-batteries",
+  "plugins": [
+    {
+      "name": "desk-batteries",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "category": "Coding"
+    }
+  ]
+}

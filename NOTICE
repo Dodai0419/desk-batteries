@@ -1,0 +1,9 @@
+desk-batteries
+Copyright (c) 2026 Dodai0419. MIT License (see LICENSE).
+
+No third-party code is included.
+- The idea of showing every wireless device's battery in one place comes from BatteryHub
+  (https://github.com/krisgfx9/Wireless-Device-Battery-Monitor, GPL-3.0). Only its README was read;
+  desk-batteries was written from scratch.
+- The idea of turning an old phone into a desk panel for the computer comes from PhoneBox
+  (https://github.com/ersinkoc/phonebox, MIT). No PhoneBox code is included.
