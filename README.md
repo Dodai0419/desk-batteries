@@ -8,7 +8,7 @@
 
 Works with **Claude Code** and **Codex**.
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Status: prototype](https://img.shields.io/badge/status-prototype-orange.svg) ![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg) ![Dependencies: none](https://img.shields.io/badge/dependencies-none-green.svg)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Status: prototype](https://img.shields.io/badge/status-prototype-orange.svg) ![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg) ![Dependencies: none](https://img.shields.io/badge/dependencies-none-green.svg) [![CI](https://github.com/Dodai0419/desk-batteries/actions/workflows/ci.yml/badge.svg)](https://github.com/Dodai0419/desk-batteries/actions/workflows/ci.yml)
 
 ![The panel in a phone browser, demo data](docs/panel-demo.png)
 
